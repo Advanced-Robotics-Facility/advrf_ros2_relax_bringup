@@ -1,0 +1,38 @@
+/**/joint_control_node:
+  ros__parameters:
+    # Omit joints to discover names from rx/joint_states.
+    # ROS YAML cannot type an empty list; only set this for an explicit filter.
+    
+    position_step: 0.01
+    axis_speed: 0.5
+
+    publish_rate: 250.0
+    feedback_timeout: 0.5
+    input_timeout: 0.25
+    # Optional paired arrays, in the same order as joints:
+    # lower_positions: [-1.0, -1.0]
+    # upper_positions: [1.0, 1.0]
+
+/**/joy_control_node:
+  ros__parameters:
+    input_timeout: 0.25
+    toggle_active_button: 0  # A / Cross: toggle bridge TX mode
+    next_button: 5
+    previous_button: 4
+    position_plus_button: -1
+    position_minus_button: -1
+    position_axis: -1
+    position_minus_axis: 2
+    position_plus_axis: 5
+    position_trigger_axes: true
+    speed_axis: -1
+    speed_axis_inverted: false
+    axis_deadzone: 0.15
+    axis_scale: 1.0
+
+/**/joy_node:
+  ros__parameters:
+    device_id: 0
+    deadzone: 0.0
+    autorepeat_rate: 50.0
+    sticky_buttons: false

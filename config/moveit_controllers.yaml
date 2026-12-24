@@ -1,0 +1,17 @@
+# Shared ADVRF action; launch resolves the robot namespace.
+moveit_manage_controllers: false
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+moveit_simple_controller_manager:
+  controller_names:
+  - advrf_motors_controller
+  advrf_motors_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+    - relax_arm1_joint0
+    - relax_arm1_joint1
+    - relax_arm1_joint2
+    - relax_arm1_joint3
+    - relax_arm1_joint4
+    - relax_arm1_joint5

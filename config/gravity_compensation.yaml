@@ -1,0 +1,10 @@
+# Controlled joints, in motor command order. IDs and gains come from robot_config.yaml.
+/**/gravity_compensation:
+  ros__parameters:
+    joints:
+      - relax_arm1_joint0
+      - relax_arm1_joint1
+      - relax_arm1_joint2
+      - relax_arm1_joint3
+      - relax_arm1_joint4
+      - relax_arm1_joint5

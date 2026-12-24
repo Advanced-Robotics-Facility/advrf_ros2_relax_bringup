@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="relax">
+  <!-- Import relax urdf file -->
+  <xacro:include filename="relax.urdf" />
+  <xacro:arg name="gazebo_ecat_namespace" default="/advrf/relax/ecat"/>
+  <xacro:arg name="active_tx_on_first_msg" default="false"/>
+
+  <gazebo>
+    <plugin filename="libadvrf_gazebo_ecat_system.so" name="advrf_ros2_gazebo::EcatSystem">
+      <ros_namespace>$(arg gazebo_ecat_namespace)</ros_namespace>
+      <command_timeout_ms>100</command_timeout_ms>
+      <feedback_period_ms>4</feedback_period_ms>
+      <active_on_first_command>$(arg active_tx_on_first_msg)</active_on_first_command>
+      <hold_initial_pose>true</hold_initial_pose>
+      <joint>
+        <name>relax_arm1_joint0</name>
+        <id>11</id>
+        <stiffness>1000.0</stiffness>
+        <damping>10.0</damping>
+        <effort_limit>147.0</effort_limit>
+      </joint>
+      <joint>
+        <name>relax_arm1_joint1</name>
+        <id>12</id>
+        <stiffness>1000.0</stiffness>
+        <damping>10.0</damping>
+        <effort_limit>147.0</effort_limit>
+      </joint>
+      <joint>
+        <name>relax_arm1_joint2</name>
+        <id>13</id>
+        <stiffness>1000.0</stiffness>
+        <damping>10.0</damping>
+        <effort_limit>147.0</effort_limit>
+      </joint>
+      <joint>
+        <name>relax_arm1_joint3</name>
+        <id>14</id>
+        <stiffness>1000.0</stiffness>
+        <damping>10.0</damping>
+        <effort_limit>147.0</effort_limit>
+      </joint>
+      <joint>
+        <name>relax_arm1_joint4</name>
+        <id>15</id>
+        <stiffness>1000.0</stiffness>
+        <damping>10.0</damping>
+        <effort_limit>147.0</effort_limit>
+      </joint>
+      <joint>
+        <name>relax_arm1_joint5</name>
+        <id>16</id>
+        <stiffness>1000.0</stiffness>
+        <damping>10.0</damping>
+        <effort_limit>147.0</effort_limit>
+      </joint>
+    </plugin>
+  </gazebo>
+</robot>

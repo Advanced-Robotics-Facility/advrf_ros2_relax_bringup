@@ -1,0 +1,21 @@
+# ROS bridge only. EtherCAT client configuration stays in ec_cfg.yaml.
+/**/bridge_ecat_client_node:
+  ros__parameters:
+    # Relative to the EC_CFG robot control file. Verify settings before hardware use.
+    motor_start_profiles:
+      position: motor/relax_pos_3b.yaml
+      impedance: motor/relax_imp_d4.yaml
+      idle: motor/relax_idle.yaml
+    period_ms: 4
+    joint_states_frame_id: base_link
+    active_tx_on_first_msg: false
+    command_timeout_ms: 20
+    qos:
+      state:
+        depth: 10
+        reliability: reliable
+        durability: volatile
+      command:
+        depth: 1
+        reliability: best_effort
+        durability: volatile
