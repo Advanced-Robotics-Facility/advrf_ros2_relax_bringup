@@ -6,7 +6,7 @@ Panels:
       Expanded:
         - /RELAX1
       Splitter Ratio: 0.5
-    Tree Height: 601
+    Tree Height: 383
   - Class: rviz_common/Views
     Expanded:
       - /Current View1
@@ -45,12 +45,17 @@ Visualization Manager:
         Reliability Policy: Reliable
         Value: robot_description
       Enabled: true
-      Highlight Color: 28; 113; 216
+      Highlight Color: 255; 255; 255
       Links:
         All Links Enabled: true
         Expand Joint Details: false
         Expand Link Details: false
         Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
         relax_arm1_link1:
           Alpha: 1
           Show Axes: false
@@ -81,12 +86,11 @@ Visualization Manager:
           Show Axes: false
           Show Trail: false
           Value: true
-        Link Tree Style: Links in Alphabetic Order
-        base_link:
+        relax_arm1_linkEndEffector:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-        relax_arm1_linkEndEffector:
+        world:
           Alpha: 1
           Show Axes: false
           Show Trail: false
@@ -141,12 +145,12 @@ Visualization Manager:
 Window Geometry:
   Displays:
     collapsed: false
-  Height: 1317
+  Height: 957
   Hide Left Dock: false
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd0000000100000000000001c9000004c7fc0200000002fb000000100044006900730070006c006100790073010000003f000002df000000cc00fffffffb0000000a005600690065007700730100000324000001e2000000a900ffffff00000ba1000004c700000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd0000000100000000000001c90000035ffc0200000002fb000000100044006900730070006c006100790073010000003f00000205000000cc00fffffffb0000000a00560069006500770073010000024a00000154000000a900ffffff000005b10000035f00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Views:
     collapsed: false
-  Width: 3440
+  Width: 1920
   X: 0
   Y: 32
