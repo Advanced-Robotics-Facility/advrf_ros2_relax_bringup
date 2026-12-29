@@ -13,7 +13,7 @@ def generate_launch_description():
         # Backend.
         DeclareLaunchArgument(
             'bridge_config',
-            default_value=str(Path(get_package_share_directory('advrf_ros2_relax_bringup')) / 'config/advrf_bridge.yaml'),
+            default_value=str(Path(get_package_share_directory('advrf_ros2_relax_bringup')) / 'config/robot/advrf_bridge.yaml'),
             description='YAML file with EtherCAT ROS bridge parameters',
         ),
         DeclareLaunchArgument(

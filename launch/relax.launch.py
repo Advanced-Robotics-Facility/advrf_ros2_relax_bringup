@@ -48,12 +48,12 @@ def generate_launch_description():
         # Robot configuration.
         DeclareLaunchArgument(
             'robot_config',
-            default_value=str(ROOT / 'config/robot_config.yaml'),
-            description='YAML file with motor IDs, joint limits and gain profiles',
+            default_value=str(ROOT / 'config/robot/robot_config.yaml'),
+            description='YAML file with motor IDs, gain profiles and optional operating limits',
         ),
         DeclareLaunchArgument(
             'trajectory_controller_config',
-            default_value=str(ROOT / 'config/moveit_controllers.yaml'),
+            default_value=str(ROOT / 'config/operator/moveit_controllers.yaml'),
             description=(
                 'YAML file defining the trajectory controller, action and optional '
                 'joint list'
@@ -61,18 +61,18 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'controller_nodes_config',
-            default_value=str(ROOT / 'config/advrf_controllers.yaml'),
+            default_value=str(ROOT / 'config/operator/advrf_controllers.yaml'),
             description='YAML file with ROS parameters for the controller nodes',
         ),
         DeclareLaunchArgument(
             'joint_control_config',
-            default_value=str(ROOT / 'config/joystick_control.yaml'),
+            default_value=str(ROOT / 'config/operator/joystick_control.yaml'),
             description='YAML file with joystick and manual joint control parameters',
         ),
         # Backend.
         DeclareLaunchArgument(
             'bridge_config',
-            default_value=str(ROOT / 'config/advrf_bridge.yaml'),
+            default_value=str(ROOT / 'config/robot/advrf_bridge.yaml'),
             description='YAML file with EtherCAT ROS bridge parameters',
         ),
         # Robot configuration.

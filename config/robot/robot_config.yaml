@@ -1,18 +1,9 @@
-# Simulation IDs, gains and acceleration limits. Verify before hardware use.
 /**/robot_config_node:
   ros__parameters:
     control_mode: impedance
-    planning:
-      default_velocity_scaling_factor: 0.1
-      default_acceleration_scaling_factor: 0.1
     motors:
       relax_arm1_joint0:
         id: 11
-        limits:
-          position_lower: -2.7
-          position_upper: 2.7
-          max_velocity: 3.86
-          max_acceleration: 1.0
         profiles:
           impedance:
             gain_0: 1000.0
@@ -28,11 +19,6 @@
             gain_4: 0.0
       relax_arm1_joint1:
         id: 12
-        limits:
-          position_lower: -2.7
-          position_upper: 2.7
-          max_velocity: 3.86
-          max_acceleration: 1.0
         profiles:
           impedance:
             gain_0: 1000.0
@@ -48,11 +34,6 @@
             gain_4: 0.0
       relax_arm1_joint2:
         id: 13
-        limits:
-          position_lower: -2.7
-          position_upper: 2.7
-          max_velocity: 3.86
-          max_acceleration: 1.0
         profiles:
           impedance:
             gain_0: 1000.0
@@ -68,11 +49,6 @@
             gain_4: 0.0
       relax_arm1_joint3:
         id: 14
-        limits:
-          position_lower: -2.7
-          position_upper: 2.7
-          max_velocity: 3.86
-          max_acceleration: 1.0
         profiles:
           impedance:
             gain_0: 1000.0
@@ -88,11 +64,6 @@
             gain_4: 0.0
       relax_arm1_joint4:
         id: 15
-        limits:
-          position_lower: -2.0
-          position_upper: 2.0
-          max_velocity: 3.86
-          max_acceleration: 1.0
         profiles:
           impedance:
             gain_0: 1000.0
@@ -108,11 +79,6 @@
             gain_4: 0.0
       relax_arm1_joint5:
         id: 16
-        limits:
-          position_lower: -2.7
-          position_upper: 2.7
-          max_velocity: 3.86
-          max_acceleration: 1.0
         profiles:
           impedance:
             gain_0: 1000.0

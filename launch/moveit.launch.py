@@ -15,18 +15,18 @@ def generate_launch_description():
         # Robot and control configuration.
         DeclareLaunchArgument(
             'robot_config',
-            default_value=str(root / 'config/robot_config.yaml'),
-            description='YAML file with motor IDs, joint limits and gain profiles',
+            default_value=str(root / 'config/robot/robot_config.yaml'),
+            description='YAML file with motor IDs, gain profiles and optional operating limits',
         ),
         DeclareLaunchArgument(
             'controller_nodes_config',
-            default_value=str(root / 'config/advrf_controllers.yaml'),
+            default_value=str(root / 'config/operator/advrf_controllers.yaml'),
             description='YAML file with ROS parameters for the controller nodes',
         ),
         # Backend.
         DeclareLaunchArgument(
             'bridge_config',
-            default_value=str(root / 'config/advrf_bridge.yaml'),
+            default_value=str(root / 'config/robot/advrf_bridge.yaml'),
             description='YAML file with EtherCAT ROS bridge parameters',
         ),
         # Robot configuration.
@@ -44,13 +44,13 @@ def generate_launch_description():
         ),
         DeclareLaunchArgument(
             'kinematics_file',
-            default_value=str(root / 'config/moveit_kinematics.yaml'),
+            default_value=str(root / 'config/operator/moveit_kinematics.yaml'),
             description='YAML file defining MoveIt kinematics solvers',
         ),
         # Robot configuration.
         DeclareLaunchArgument(
             'trajectory_controller_config',
-            default_value=str(root / 'config/moveit_controllers.yaml'),
+            default_value=str(root / 'config/operator/moveit_controllers.yaml'),
             description=(
                 'YAML file defining the trajectory controller, action and optional '
                 'joint list'
@@ -58,8 +58,13 @@ def generate_launch_description():
         ),
         # MoveIt.
         DeclareLaunchArgument(
+            'moveit_planning_config',
+            default_value=str(root / 'config/operator/moveit_planning.yaml'),
+            description='YAML file with default MoveIt velocity and acceleration scaling',
+        ),
+        DeclareLaunchArgument(
             'pilz_cartesian_limits_file',
-            default_value=str(root / 'config/moveit_pilz_cartesian_limits.yaml'),
+            default_value=str(root / 'config/operator/moveit_pilz_cartesian_limits.yaml'),
             description='YAML file defining Pilz Cartesian planning limits',
         ),
         # Visualization.
@@ -140,6 +145,7 @@ def generate_launch_description():
                     'robot_config', 'controller_nodes_config', 'bridge_config', 'moveit_namespace',
                     'active_tx_on_first_msg', 'robot_description_file', 'robot_srdf_file',
                     'kinematics_file', 'trajectory_controller_config', 'pilz_cartesian_limits_file',
+                    'moveit_planning_config',
                     'rviz_config', 'namespace', 'control_mode',
                 )},
             }.items(),

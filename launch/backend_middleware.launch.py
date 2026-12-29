@@ -11,7 +11,7 @@ from launch.substitutions import LaunchConfiguration
 def generate_launch_description():
     robot_share = Path(get_package_share_directory('advrf_ros2_relax_bringup'))
     common = Path(get_package_share_directory('advrf_ros2_bringup')) / 'launch/backend_middleware.launch.py'
-    arguments = ('namespace', 'robot_config', 'control_mode', 'service_timeout', 'start_motors')
+    arguments = ('namespace', 'robot_config', 'robot_description_file', 'control_mode', 'service_timeout', 'start_motors')
 
     return LaunchDescription([
         # Robot namespace.
@@ -23,8 +23,13 @@ def generate_launch_description():
         # Robot configuration.
         DeclareLaunchArgument(
             'robot_config',
-            default_value=str(robot_share / 'config/robot_config.yaml'),
-            description='YAML file with motor IDs, joint limits and gain profiles',
+            default_value=str(robot_share / 'config/robot/robot_config.yaml'),
+            description='YAML file with motor IDs, gain profiles and optional operating limits',
+        ),
+        DeclareLaunchArgument(
+            'robot_description_file',
+            default_value=str(robot_share / 'urdf/relax.urdf.xacro'),
+            description='URDF or Xacro model with joint limits',
         ),
         # Backend.
         DeclareLaunchArgument(
