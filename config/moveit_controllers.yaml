@@ -8,10 +8,4 @@ moveit_simple_controller_manager:
     type: FollowJointTrajectory
     action_ns: follow_joint_trajectory
     default: true
-    joints:
-    - relax_arm1_joint0
-    - relax_arm1_joint1
-    - relax_arm1_joint2
-    - relax_arm1_joint3
-    - relax_arm1_joint4
-    - relax_arm1_joint5
+    # Joint order comes from motors in robot_config.yaml.

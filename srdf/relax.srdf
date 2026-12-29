@@ -1,19 +1,57 @@
 <?xml version="1.0" ?>
 <robot name="relax">
+  
+  <!-- ARM -->
+
   <group name="arm">
     <chain base_link="base_link" tip_link="relax_arm1_linkEndEffector"/>
   </group>
-  <group name="chains">
-    <group name="arm"/>
-  </group>
-  <group_state group="chains" name="home">
+
+  <group_state group="arm" name="home">
     <joint name="relax_arm1_joint0" value="0"/>
+    <joint name="relax_arm1_joint1" value="0"/>
+    <joint name="relax_arm1_joint2" value="0"/>
+    <joint name="relax_arm1_joint3" value="0"/>
+    <joint name="relax_arm1_joint4" value="0"/>
+    <joint name="relax_arm1_joint5" value="0"/>
+  </group_state>
+
+  <group_state group="arm" name="pose_goal">
+    <joint name="relax_arm1_joint0" value="0.2"/>
     <joint name="relax_arm1_joint1" value="-0.4"/>
     <joint name="relax_arm1_joint2" value="-1.67"/>
     <joint name="relax_arm1_joint3" value="0"/>
     <joint name="relax_arm1_joint4" value="-1.46"/>
     <joint name="relax_arm1_joint5" value="0"/>
   </group_state>
+
+  <!-- CHAINS -->
+
+  <group name="chains">
+    <group name="arm"/>
+  </group>
+  
+  <group_state group="chains" name="home">
+    <joint name="relax_arm1_joint0" value="0"/>
+    <joint name="relax_arm1_joint1" value="0"/>
+    <joint name="relax_arm1_joint2" value="0"/>
+    <joint name="relax_arm1_joint3" value="0"/>
+    <joint name="relax_arm1_joint4" value="0"/>
+    <joint name="relax_arm1_joint5" value="0"/>
+  </group_state>
+
+  <group_state group="chains" name="pose_goal">
+    <joint name="relax_arm1_joint0" value="0.2"/>
+    <joint name="relax_arm1_joint1" value="-0.4"/>
+    <joint name="relax_arm1_joint2" value="-1.67"/>
+    <joint name="relax_arm1_joint3" value="0"/>
+    <joint name="relax_arm1_joint4" value="-1.46"/>
+    <joint name="relax_arm1_joint5" value="0"/>
+  </group_state>
+
+
+  <!-- DISABLE COLLISIONS -->
+
   <disable_collisions link1="relax_arm1_link1" link2="relax_arm1_link2" reason="Adjacent"/>
   <disable_collisions link1="relax_arm1_link2" link2="relax_arm1_link3" reason="Adjacent"/>
   <disable_collisions link1="relax_arm1_link3" link2="relax_arm1_link4" reason="Adjacent"/>

@@ -12,10 +12,28 @@ def generate_launch_description():
     gazebo = Path(get_package_share_directory('advrf_ros2_gazebo'))
     relax = Path(get_package_share_directory('advrf_ros2_relax_bringup'))
     return LaunchDescription([
-        DeclareLaunchArgument('gui', default_value='true'),
-        DeclareLaunchArgument('model_file', default_value=str(relax / 'urdf/relax.urdf.xacro')),
-        DeclareLaunchArgument('gazebo_ecat_namespace', default_value='/advrf/relax/ecat'),
-        DeclareLaunchArgument('active_tx_on_first_msg', default_value='false'),
+        # Simulation.
+        DeclareLaunchArgument(
+            'gui',
+            default_value='true',
+            description='Show the Gazebo graphical interface',
+        ),
+        DeclareLaunchArgument(
+            'model_file',
+            default_value=str(relax / 'urdf/relax.urdf.xacro'),
+            description='URDF or Xacro robot model file used by Gazebo',
+        ),
+        DeclareLaunchArgument(
+            'gazebo_ecat_namespace',
+            default_value='/advrf/relax/ecat',
+            description='EtherCAT namespace used by the Gazebo simulation',
+        ),
+        # Backend.
+        DeclareLaunchArgument(
+            'active_tx_on_first_msg',
+            default_value='false',
+            description='Activate simulated transmission on the first command',
+        ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(gazebo / 'launch/gazebo.launch.py')),
             launch_arguments={
