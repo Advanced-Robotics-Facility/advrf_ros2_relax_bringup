@@ -96,21 +96,10 @@ def generate_launch_description():
             description='Robot backend: external, bridge, middleware or gazebo',
         ),
         DeclareLaunchArgument(
-            'start_bridge',
-            default_value='true',
-            choices=['true', 'false'],
-            description='Launch the ROS EtherCAT bridge when using the bridge backend',
-        ),
-        DeclareLaunchArgument(
             'start_motors',
-            default_value='false',
+            default_value=EqualsSubstitution(LaunchConfiguration('backend'), 'middleware'),
             choices=['true', 'false'],
             description='Request motor startup through the middleware backend',
-        ),
-        DeclareLaunchArgument(
-            'control_mode',
-            default_value='',
-            description='Motor control profile; empty uses the robot configuration default',
         ),
         DeclareLaunchArgument(
             'active_tx_on_first_msg',
@@ -127,17 +116,6 @@ def generate_launch_description():
             default_value='/advrf/relax',
             description='Robot ROS namespace',
         ),
-        # Operator interfaces.
-        DeclareLaunchArgument(
-            'use_joy',
-            default_value='false',
-            description='Launch joystick and manual joint control nodes',
-        ),
-        DeclareLaunchArgument(
-            'use_panel',
-            default_value='true',
-            description='Launch the motor control panel',
-        ),
         # Visualization.
         DeclareLaunchArgument(
             'use_rviz',
@@ -152,12 +130,6 @@ def generate_launch_description():
         ),
     ]
     common = Path(get_package_share_directory('advrf_ros2_bringup')) / 'launch/robot_bringup.launch.py'
-    robot_arguments = (
-        'robot_config', 'trajectory_controller_config', 'controller_nodes_config', 'joint_control_config',
-        'bridge_config', 'control_mode', 'use_joy', 'robot_description_file',
-        'active_tx_on_first_msg', 'namespace', 'use_panel', 'use_rviz', 'rviz_config',
-        'backend', 'start_bridge', 'start_motors',
-    )
     return LaunchDescription([
         *arguments,
         OpaqueFunction(function=validate_options),
@@ -167,6 +139,10 @@ def generate_launch_description():
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(common)),
-            launch_arguments={name: LaunchConfiguration(name) for name in robot_arguments}.items(),
+            # ROS checks required arguments on the include itself, even when
+            # their values already exist in the shared launch context.
+            launch_arguments={name: LaunchConfiguration(name) for name in (
+                'robot_config', 'trajectory_controller_config', 'controller_nodes_config',
+            )}.items(),
         ),
     ])

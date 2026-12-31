@@ -74,64 +74,11 @@ def generate_launch_description():
             description='RViz configuration file; empty uses RViz defaults',
         ),
 
-        # Backend and motor startup.
-        DeclareLaunchArgument(
-            'backend',
-            default_value='external',
-            choices=['external', 'bridge', 'middleware', 'gazebo'],
-            description='Robot backend: external, bridge, middleware or gazebo',
-        ),
-        DeclareLaunchArgument(
-            'start_bridge',
-            default_value='true',
-            choices=['true', 'false'],
-            description='Launch the ROS EtherCAT bridge when using the bridge backend',
-        ),
-        DeclareLaunchArgument(
-            'start_motors',
-            default_value='false',
-            choices=['true', 'false'],
-            description='Request motor startup through the middleware backend',
-        ),
-        DeclareLaunchArgument(
-            'control_mode',
-            default_value='',
-            choices=['', 'position', 'impedance', 'velocity', 'torque', 'current'],
-            description='Motor control profile; empty uses the robot configuration default',
-        ),
-        DeclareLaunchArgument(
-            'active_tx_on_first_msg',
-            default_value='',
-            choices=['', 'true', 'false'],
-            description=(
-                'Bridge transmission activation on first message; empty keeps the '
-                'bridge configuration'
-            ),
-        ),
-
         # Namespace and optional displays.
         DeclareLaunchArgument(
             'namespace',
             default_value='/advrf/relax',
             description='Robot ROS namespace',
-        ),
-        # MoveIt.
-        DeclareLaunchArgument(
-            'moveit_namespace',
-            default_value='',
-            description='MoveIt ROS namespace; empty uses <namespace>/moveit',
-        ),
-        # Simulation.
-        DeclareLaunchArgument(
-            'gui',
-            default_value='true',
-            description='Show the Gazebo graphical interface',
-        ),
-        # Visualization.
-        DeclareLaunchArgument(
-            'use_rviz',
-            default_value='true',
-            description='Launch RViz for robot visualization',
         ),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(str(Path(
@@ -141,12 +88,9 @@ def generate_launch_description():
                 'robot_package': 'advrf_ros2_relax_bringup',
                 'gazebo_launch_file': str(root / 'launch/gazebo.launch.py'),
                 **{name: LaunchConfiguration(name) for name in (
-                    'backend', 'start_bridge', 'start_motors', 'gui', 'use_rviz',
-                    'robot_config', 'controller_nodes_config', 'bridge_config', 'moveit_namespace',
-                    'active_tx_on_first_msg', 'robot_description_file', 'robot_srdf_file',
-                    'kinematics_file', 'trajectory_controller_config', 'pilz_cartesian_limits_file',
-                    'moveit_planning_config',
-                    'rviz_config', 'namespace', 'control_mode',
+                    'robot_config', 'controller_nodes_config', 'bridge_config',
+                    'robot_description_file', 'robot_srdf_file', 'kinematics_file',
+                    'trajectory_controller_config', 'pilz_cartesian_limits_file', 'rviz_config',
                 )},
             }.items(),
         ),
